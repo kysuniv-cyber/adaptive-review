@@ -1,0 +1,5 @@
+{
+  "name": "adaptive-review",
+  "version": "0.1.0",
+  "description": "읽기 전용 code-reviewer 에이전트와 적응형 모델 라우팅 코드 리뷰"
+}

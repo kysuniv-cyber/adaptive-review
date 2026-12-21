@@ -1,0 +1,17 @@
+{
+  "description": "Keep secret files away from the adaptive-review code-reviewer agent",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" -c \"\" >/dev/null 2>&1 && exec \"$p\" -X utf8 \"${CLAUDE_PLUGIN_ROOT}/hooks/secret_guard.py\"; done; if grep -q \"adaptive-review:code-reviewer\"; then echo \"secret guard: Python 3 not found\" >&2; exit 2; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
